@@ -23,6 +23,7 @@ In `.env`, replace `https://example.com` with the API URL provided in the assign
 - `src/polls.css`: provided styles.
 - `src/config.js`: API URL from the environment.
 - `src/utils/dom.js`: DOM helpers.
+- `src/utils/polls.js`: `renderPolls(polls)`, `renderPoll(poll)`, `updatePoll(poll)` and `disableVote()` handle templates and results; navigation and API calls are left to the application.
 - `src/utils/fetch.js`: `loadJson`, `loadJsonUrls` and `postJson`.
 - `src/utils/uuid.js`: UUID generation; localStorage persistence is part of the assignment.
 - `src/assets/`: logo and favicon.
