@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application de sondages</title>
+    <link rel="icon" href="/src/assets/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/src/polls.css">
+    <script src="/src/main.js" type="module"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-content">
+        <div class="brand">
+          <img src="/src/assets/logo.png" alt="" width="40" height="40">
+          <h1>Application de sondages</h1>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <p id="app-message" class="message" role="status" hidden></p>
+
+      <section id="polls-view" aria-labelledby="polls-heading">
+        <header class="section-heading">
+          <h2 id="polls-heading">Les sondages</h2>
+          <p>Consultez les résultats et donnez votre avis.</p>
+        </header>
+        <div id="polls" class="poll-grid"></div>
+        <p id="polls-empty" class="empty-state" hidden>Aucun sondage disponible.</p>
+
+        <section class="panel create-panel" aria-labelledby="create-heading">
+          <h2 id="create-heading">Créer un sondage</h2>
+          <form id="create-poll-form">
+            <label for="poll-question">Votre question</label>
+            <input id="poll-question" name="question" type="text" required>
+            <fieldset>
+              <legend>Propositions</legend>
+              <p class="field-help">Saisissez entre 2 et 6 réponses possibles.</p>
+              <div class="creation-options">
+                <label>Proposition 1<input name="options" type="text" required></label>
+                <label>Proposition 2<input name="options" type="text" required></label>
+                <label>Proposition 3 (facultative)<input name="options" type="text"></label>
+                <label>Proposition 4 (facultative)<input name="options" type="text"></label>
+                <label>Proposition 5 (facultative)<input name="options" type="text"></label>
+                <label>Proposition 6 (facultative)<input name="options" type="text"></label>
+              </div>
+            </fieldset>
+            <label for="poll-duration">Durée en minutes</label>
+            <input id="poll-duration" name="durationMinutes" type="number" min="1" step="1" value="10" required>
+            <p class="field-help">Le sondage sera ouvert dès sa création.</p>
+            <button type="submit">Créer le sondage</button>
+            <p id="create-message" class="message" role="status" hidden></p>
+          </form>
+        </section>
+      </section>
+
+      <section id="poll-details-view" aria-label="Détails du sondage" hidden>
+        <button id="back-to-polls" class="button-secondary back-button" type="button">← Retour aux sondages</button>
+        <div id="poll-details"></div>
+      </section>
+    </main>
+
+    <!-- Set data-id on the root element when populating each clone. -->
+    <template id="poll-template">
+      <article class="poll-card panel">
+        <span class="poll-status badge"></span>
+        <h3 class="poll-question"></h3>
+        <p class="poll-meta">Fin : <time class="poll-ends-at"></time></p>
+        <p class="poll-meta"><span class="poll-options-count"></span> propositions</p>
+        <button class="btn-details button-secondary" type="button">Voir le sondage</button>
+      </article>
+    </template>
+
+    <template id="poll-details-template">
+      <article class="poll-detail panel">
+        <header class="detail-heading">
+          <span class="poll-status badge"></span>
+          <h2 class="poll-question"></h2>
+          <p class="poll-meta">Fin : <time class="poll-ends-at"></time></p>
+        </header>
+        <section class="results-section" aria-label="Résultats">
+          <h3>Résultats</h3>
+          <p class="poll-meta">Total : <span class="poll-total-votes"></span> votes</p>
+          <ul class="poll-results"></ul>
+        </section>
+        <form id="vote-form">
+          <fieldset>
+            <legend>Votre vote</legend>
+            <div class="vote-options"></div>
+          </fieldset>
+          <button type="submit">Voter</button>
+        </form>
+        <p class="poll-closed-message message" hidden>Ce sondage est terminé. Les votes sont clos.</p>
+        <p id="vote-message" class="message" role="status" hidden></p>
+      </article>
+    </template>
+
+    <template id="poll-result-template">
+      <li class="poll-result">
+        <span class="option-label"></span>
+        <span class="result-count"><span class="option-votes"></span> votes</span>
+      </li>
+    </template>
+
+    <template id="vote-option-template">
+      <label class="vote-option">
+        <input type="radio" name="optionId" required>
+        <span class="option-label"></span>
+      </label>
+    </template>
+
+    <div id="fetch-loader" class="fetch-loader" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Chargement…</span>
+    </div>
+    <footer class="site-footer">Ingénierie des médias · HEIG-VD</footer>
+  </body>
+</html>
