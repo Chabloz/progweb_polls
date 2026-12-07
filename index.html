@@ -78,15 +78,11 @@
           <h2 class="poll-question"></h2>
           <p class="poll-meta">Ends: <time class="poll-ends-at"></time></p>
         </header>
-        <section class="results-section" aria-label="Results">
-          <h3>Results</h3>
-          <p class="poll-meta">Total: <span class="poll-total-votes"></span> votes</p>
-          <ul class="poll-results"></ul>
-        </section>
+        <p class="poll-meta">Total: <span class="poll-total-votes"></span> votes</p>
         <form id="form-vote">
           <fieldset>
-            <legend>Your vote</legend>
-            <div class="vote-options"></div>
+            <legend>Options and results</legend>
+            <div class="poll-options"></div>
           </fieldset>
           <button type="submit">Vote</button>
         </form>
@@ -95,17 +91,11 @@
       </article>
     </template>
 
-    <template id="template-result-poll">
-      <li class="poll-result">
-        <span class="option-label"></span>
-        <span class="result-count"><span class="option-votes"></span> votes</span>
-      </li>
-    </template>
-
-    <template id="template-option-vote">
-      <label class="vote-option">
+    <template id="template-option-poll">
+      <label class="poll-option">
         <input type="radio" name="optionId" required>
         <span class="option-label"></span>
+        <span class="result-count"><span class="option-votes"></span> votes</span>
       </label>
     </template>
 

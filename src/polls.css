@@ -94,15 +94,13 @@ legend { margin-bottom: 0.75rem; font-weight: 600; }
 .creation-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .field-help { font-size: 0.875rem; }
 .detail-heading { border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
-.results-section { margin-bottom: 1.75rem; }
-.poll-results { margin: 0; padding: 0; list-style: none; }
-.poll-result { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.875rem; border-bottom: 1px solid var(--border); }
-.poll-result:nth-child(odd) { background: var(--stripe); }
-.result-count { flex-shrink: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
-.vote-options { display: grid; gap: 0.5rem; }
-.vote-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; cursor: pointer; }
-.vote-option:has(input:checked) { border-color: var(--accent); background: var(--selected); }
-.vote-option input { width: 1.1rem; height: 1.1rem; margin: 0; flex-shrink: 0; accent-color: var(--primary); }
+.result-count { flex-shrink: 0; color: var(--accent); font-variant-numeric: tabular-nums; font-size: 0.875rem; }
+.poll-options { display: grid; gap: 0.5rem; }
+.poll-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem; border: 1px solid var(--border); border-radius: 0.375rem; cursor: pointer; }
+.poll-option .option-label { flex: 1; min-width: 0; }
+.poll-option:has(input:checked) { border-color: var(--accent); background: var(--selected); }
+.poll-option:has(input:disabled) { cursor: default; }
+.poll-option input { width: 1.1rem; height: 1.1rem; margin: 0; flex-shrink: 0; accent-color: var(--primary); }
 .message, .empty-state { padding: 1rem; border: 1px solid var(--border); border-radius: 0.375rem; background: var(--selected); }
 .fetch-loader {
   position: fixed;
