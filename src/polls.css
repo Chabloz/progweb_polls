@@ -153,3 +153,6 @@ legend { margin-bottom: 0.75rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }
 }
+
+.badge[data-status="active"] { background: #dcfce7; color: #166534; }
+.badge[data-status="inactive"] { background: #e2e8f0; color: #475569; }

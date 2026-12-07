@@ -64,10 +64,9 @@
     <!-- Set data-id on the root element when populating each clone. -->
     <template id="template-poll">
       <article class="poll-card panel">
-        <span class="poll-status badge"></span>
+        <span class="poll-status badge" data-status=""></span>
         <h3 class="poll-question"></h3>
         <p class="poll-meta">Ends: <time class="poll-ends-at"></time></p>
-        <p class="poll-meta"><span class="poll-options-count"></span> options</p>
         <button class="btn-details button-secondary" type="button">View poll</button>
       </article>
     </template>
@@ -75,7 +74,7 @@
     <template id="template-details-poll">
       <article class="poll-detail panel">
         <header class="detail-heading">
-          <span class="poll-status badge"></span>
+          <span class="poll-status badge" data-status=""></span>
           <h2 class="poll-question"></h2>
           <p class="poll-meta">Ends: <time class="poll-ends-at"></time></p>
         </header>
